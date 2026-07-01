@@ -1,0 +1,117 @@
+{% extends 'students/base.html' %}
+{% load static %}
+
+{% block title %}Add Student - Student Management{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Add New Student</h1>
+    <p>Enter student details and marks for 5 subjects</p>
+</div>
+
+<div class="form-container">
+    <form method="post" class="student-form">
+        {% csrf_token %}
+        
+        <div class="section">
+            <h2>Student Information</h2>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="id_name">Student Name</label>
+                    {{ form.name }}
+                    {% if form.name.errors %}
+                    <span class="error">{{ form.name.errors }}</span>
+                    {% endif %}
+                </div>
+                <div class="form-group">
+                    <label for="id_roll_number">Roll Number</label>
+                    {{ form.roll_number }}
+                    {% if form.roll_number.errors %}
+                    <span class="error">{{ form.roll_number.errors }}</span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>Subject Marks</h2>
+            <p class="hint">Enter marks between 0 and 100 for each subject</p>
+            
+            <div class="subject-row">
+                <div class="form-group subject-name">
+                    <label>Subject 1</label>
+                    {{ form.subject1 }}
+                </div>
+                <div class="form-group marks-input">
+                    <label>Marks</label>
+                    {{ form.subject1_marks }}
+                    {% if form.subject1_marks.errors %}
+                    <span class="error">{{ form.subject1_marks.errors }}</span>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <div class="subject-row">
+                <div class="form-group subject-name">
+                    <label>Subject 2</label>
+                    {{ form.subject2 }}
+                </div>
+                <div class="form-group marks-input">
+                    <label>Marks</label>
+                    {{ form.subject2_marks }}
+                    {% if form.subject2_marks.errors %}
+                    <span class="error">{{ form.subject2_marks.errors }}</span>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <div class="subject-row">
+                <div class="form-group subject-name">
+                    <label>Subject 3</label>
+                    {{ form.subject3 }}
+                </div>
+                <div class="form-group marks-input">
+                    <label>Marks</label>
+                    {{ form.subject3_marks }}
+                    {% if form.subject3_marks.errors %}
+                    <span class="error">{{ form.subject3_marks.errors }}</span>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <div class="subject-row">
+                <div class="form-group subject-name">
+                    <label>Subject 4</label>
+                    {{ form.subject4 }}
+                </div>
+                <div class="form-group marks-input">
+                    <label>Marks</label>
+                    {{ form.subject4_marks }}
+                    {% if form.subject4_marks.errors %}
+                    <span class="error">{{ form.subject4_marks.errors }}</span>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <div class="subject-row">
+                <div class="form-group subject-name">
+                    <label>Subject 5</label>
+                    {{ form.subject5 }}
+                </div>
+                <div class="form-group marks-input">
+                    <label>Marks</label>
+                    {{ form.subject5_marks }}
+                    {% if form.subject5_marks.errors %}
+                    <span class="error">{{ form.subject5_marks.errors }}</span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Save Student</button>
+            <a href="{% url 'student_list' %}" class="btn btn-secondary">View Student List</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
